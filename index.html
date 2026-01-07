@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriSense | Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page">
+
+    <div class="wrapper login">
+        <div class="left">
+            <div class="left-content">
+                <img src="logo.png" alt="AgriSense Logo">
+                <h2>AgriSense</h2>
+                <p>Smart Farming Starts Here</p>
+            </div>
+        </div>
+
+        <div class="right">
+            <h2>Welcome Back!</h2>
+            <form id="loginForm">
+                <label>Email</label>
+                <input type="email" placeholder="Enter your email" required>
+                
+                <label>Password</label>
+                <input type="password" placeholder="Enter your password" required>
+                
+                <button type="submit" class="btn-primary">Sign In</button>
+            </form>
+            
+            <div class="link">
+                Don’t have an account? <a href="register.html">Sign up</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-box">Notification Message</div>
+
+    <script>
+        // 1. Handle Login Submit
+        document.getElementById("loginForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+            
+            // Show a "Success" toast before redirecting (for UX feedback)
+            showToast("Logging in...");
+            
+            setTimeout(function() {
+                window.location.href = "dashboard.html";
+            }, 1000); // Slight delay so they see the message
+        });
+
+        // 2. HCI HELPER: Toast Notification System
+        function showToast(message) {
+            var x = document.getElementById("toast-box");
+            x.innerText = message;
+            x.className = "show";
+            setTimeout(function(){ x.className = x.className.replace("show", ""); }, 3000);
+        }
+    </script>
+</body>
+</html>

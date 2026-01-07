@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriSense | Fertilizer Guide</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-page">
+
+    <div class="sidebar" id="mySidebar">
+        <div class="logo">
+            <img src="logo.png" alt="Logo">
+            <h2>AgriSense</h2>
+        </div>
+        <div class="menu">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="scanner.html">Soil Scanner</a>
+            <a href="fertilizer.html" class="active">Fertilizer Guide</a>
+            <a href="marketplace.html">Marketplace</a>
+            <a href="profile.html">Profile</a>
+            <a href="index.html" onclick="return confirm('Logout?')">Logout</a>
+        </div>
+    </div>
+
+    <div class="main">
+        <div class="topbar">
+            <div class="menu-toggle" onclick="toggleSidebar()">☰</div>
+            <div>Seasonal Fertilizer Guide</div>
+        </div>
+
+        <div class="content">
+            <div class="section" style="margin-top: 0;">
+                <h2 style="text-align: center; margin-bottom: 20px;">Choose a Season</h2>
+                
+                <div class="season-tabs">
+                    <button class="tab-btn active" onclick="showSeason('summer')">Summer / Dry</button>
+                    <button class="tab-btn" onclick="showSeason('rainy')">Rainy / Wet</button>
+                    <button class="tab-btn" onclick="showSeason('all')">Nutrient Guide</button>
+                </div>
+
+                <div id="summer" class="season-content" style="display: block;">
+                    <div class="card" style="border-left: 5px solid #FFC107; margin-bottom: 20px;">
+                        <h3>Best for Dry Season</h3>
+                        <p>In hot weather, soil loses moisture quickly. Use fertilizers that improve water retention and avoid "burning" the plants.</p>
+                    </div>
+
+                    <div class="product-grid">
+                        <div class="card">
+                            <h4>Seaweed Extract</h4>
+                            <p><strong>Why:</strong> Helps plants tolerate heat stress and retain water.</p>
+                        </div>
+                        <div class="card">
+                            <h4>Organic Mulch / Compost</h4>
+                            <p><strong>Why:</strong> Covers topsoil to prevent evaporation and keeps roots cool.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="rainy" class="season-content">
+                    <div class="card" style="border-left: 5px solid #2196F3; margin-bottom: 20px;">
+                        <h3>Best for Rainy Season</h3>
+                        <p>Heavy rains can wash away nutrients (leaching). Use slow-release fertilizers that stick to the soil longer.</p>
+                    </div>
+
+                    <div class="product-grid">
+                        <div class="card">
+                            <h4>Slow-Release Granules</h4>
+                            <p><strong>Why:</strong> Dissolves slowly so nutrients aren't washed away by heavy rain.</p>
+                        </div>
+                        <div class="card">
+                            <h4>Bone Meal (Phosphorus)</h4>
+                            <p><strong>Why:</strong> Strengthens root systems to prevent plants from falling over in strong winds.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="all" class="season-content">
+                    <div class="card" style="border-left: 5px solid #4CAF50; margin-bottom: 20px;">
+                        <h3>Essential Nutrients</h3>
+                        <p>General guide for identifying what your plant is missing.</p>
+                    </div>
+                    
+                    <div class="card" style="margin-bottom: 20px; border-left: 5px solid #4caf50;">
+                        <h3>Nitrogen (N)</h3>
+                        <p><strong>Function:</strong> Promotes leaf growth and green color.</p>
+                        <p><strong>Deficiency:</strong> Yellowing leaves, stunted growth.</p>
+                        <p><strong>Recommendation:</strong> Use Urea, Blood Meal, or Fish Emulsion.</p>
+                    </div>
+    
+                    <div class="card" style="margin-bottom: 20px; border-left: 5px solid #FF9800;">
+                        <h3>Phosphorus (P)</h3>
+                        <p><strong>Function:</strong> Supports root development and flowering.</p>
+                        <p><strong>Deficiency:</strong> Dark green or purple leaves.</p>
+                        <p><strong>Recommendation:</strong> Use Bone Meal or Rock Phosphate.</p>
+                    </div>
+    
+                    <div class="card" style="margin-bottom: 20px; border-left: 5px solid #795548;">
+                        <h3>Potassium (K)</h3>
+                        <p><strong>Function:</strong> Improves overall plant health and disease resistance.</p>
+                        <p><strong>Deficiency:</strong> Brown scorching and curling of leaf tips.</p>
+                        <p><strong>Recommendation:</strong> Use Wood Ash or Potassium Sulfate.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleSidebar() { document.getElementById("mySidebar").classList.toggle('active'); }
+
+        // FUNCTION TO SWITCH TABS
+        function showSeason(seasonName) {
+            // 1. Hide all content divs
+            var contents = document.getElementsByClassName("season-content");
+            for (var i = 0; i < contents.length; i++) {
+                contents[i].style.display = "none";
+            }
+
+            // 2. Remove 'active' class from all buttons
+            var buttons = document.getElementsByClassName("tab-btn");
+            for (var i = 0; i < buttons.length; i++) {
+                buttons[i].classList.remove("active");
+            }
+
+            // 3. Show the selected content
+            document.getElementById(seasonName).style.display = "block";
+
+            // 4. Highlight the active button
+            // Simple logic: Find the button that was clicked and add 'active'
+            // Since we can't easily pass 'this' in inline JS without issues sometimes, 
+            // we manually map them here based on the name:
+            if(seasonName === 'summer') buttons[0].classList.add('active');
+            if(seasonName === 'rainy') buttons[1].classList.add('active');
+            if(seasonName === 'all') buttons[2].classList.add('active');
+        }
+    </script>
+    <div id="toast-box">Notification Message</div>
+
+<script>
+    // --- HCI HELPER: Toast Notification System ---
+    // Usage: showToast("Added to Cart!");
+    function showToast(message) {
+        var x = document.getElementById("toast-box");
+        x.innerText = message; // Set the text
+        x.className = "show";  // Make it visible
+        
+        // After 3 seconds, hide it again
+        setTimeout(function(){ x.className = x.className.replace("show", ""); }, 3000);
+    }
+
+    // Toggle Sidebar Logic (Keep this here too)
+    function toggleSidebar() {
+        document.getElementById("mySidebar").classList.toggle('active');
+    }
+</script>
+</body>
+</html>

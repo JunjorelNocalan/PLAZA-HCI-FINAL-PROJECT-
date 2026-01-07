@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriSense | Marketplace</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* --- PRODUCT DETAILS OVERLAY SPECIFIC STYLES --- */
+        /* This makes the details box look like a full page on top */
+        .modal-overlay {
+            display: none; /* Hidden by default */
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85); /* Dark background to focus attention */
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            backdrop-filter: blur(8px);
+        }
+
+        .modal-content {
+            background: rgba(47, 82, 73, 0.95); /* Deep Green Glass */
+            border: 1px solid rgb(151, 176, 103); /* Sage Border */
+            width: 100%;
+            max-width: 800px;
+            border-radius: 20px;
+            padding: 0; /* Remove default padding for layout */
+            display: flex;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            animation: popUp 0.3s ease-out;
+            position: relative;
+            flex-direction: row;
+        }
+
+        /* Close Button (X) */
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 28px;
+            cursor: pointer;
+            color: rgb(227, 222, 97); /* Yellow */
+            z-index: 10;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+        .close-btn:hover { transform: scale(1.2); color: #fff; }
+
+        /* Left side of Modal (Image) */
+        .modal-img-container {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+        }
+        .modal-img-container img {
+            width: 80%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Right side of Modal (Text) */
+        .modal-details {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .modal-details h2 { 
+            font-size: 2rem; 
+            margin-bottom: 10px; 
+            color: #fff;
+        }
+
+        .modal-details .price {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .usage-box {
+            background: rgba(0, 0, 0, 0.3);
+            border-left: 4px solid rgb(227, 222, 97);
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .usage-box h4 { color: rgb(227, 222, 97); margin-bottom: 5px; }
+
+        @media (max-width: 768px) {
+            .modal-content { flex-direction: column; max-height: 90vh; overflow-y: auto; }
+            .modal-img-container { min-height: 200px; padding: 20px; }
+        }
+    </style>
+</head>
+<body class="dashboard-page">
+
+    <div class="sidebar" id="mySidebar">
+        <div class="logo">
+            <img src="logo.png" alt="AgriSense Logo">
+            <h2>AgriSense</h2>
+        </div>
+        <div class="menu">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="scanner.html">Soil Scanner</a>
+            <a href="fertilizer.html">Fertilizer Guide</a>
+            <a href="marketplace.html" class="active">Marketplace</a>
+            <a href="profile.html">Profile</a>
+            <a href="index.html" onclick="return confirm('Log out? Unsaved data might be lost.')">Logout</a>
+        </div>
+    </div>
+
+    <div class="main">
+        <div class="topbar">
+            <div class="menu-toggle" onclick="toggleSidebar()">☰</div>
+            <input type="text" placeholder="Search products...">
+            <div style="margin-left:auto">Welcome, Farmer</div>
+        </div>
+
+        <div class="content">
+            <div class="section" style="margin-top: 0;">
+                <h2>Farm Marketplace</h2>
+                <p style="margin-bottom: 20px;">Click on a product to view full details and usage instructions.</p>
+
+                <div class="product-grid">
+                    
+                    <div class="product-card" onclick="openProduct(
+                        'Organic Nitrogen Pellets', 
+                        '₱1,250.00', 
+                        'image2.png',
+                        'High-quality slow-release nitrogen fertilizer perfect for leafy vegetables.',
+                        'Mix 1 cup per square meter into soil before planting. Water immediately.'
+                    )">
+                        <div class="product-img"><img src="image2.png" alt="Product" style="height:120px;"></div>
+                        <div class="product-details">
+                            <h4>Organic Nitrogen Pellets</h4>
+                            <p>Slow-release nitrogen...</p>
+                            <span class="price">₱1,250.00</span>
+                            <button class="btn-primary">View Details</button>
+                        </div>
+                    </div>
+
+                    <div class="product-card" onclick="openProduct(
+                        'Liquid Fish Fertilizer', 
+                        '₱1,500.00', 
+                        'image3.png',
+                        'Fast-acting organic nutrient boost derived from hydrolyzed fish.',
+                        'Dilute 50ml in 10 Liters of water. Spray on leaves every 2 weeks.'
+                    )">
+                        <div class="product-img"><img src="image3.png" alt="Product" style="height:120px;"></div>
+                        <div class="product-details">
+                            <h4>Liquid Fish Fertilizer</h4>
+                            <p>Fast-acting nutrients...</p>
+                            <span class="price">₱1,500.00</span>
+                            <button class="btn-primary">View Details</button>
+                        </div>
+                    </div>
+
+                    <div class="product-card" onclick="openProduct(
+                        'Premium Compost', 
+                        '₱700.00', 
+                        'image4.png',
+                        'Rich organic matter to improve soil texture and moisture retention.',
+                        'Apply a 2-inch layer on top of soil or mix into potting media.'
+                    )">
+                        <div class="product-img"><img src="image4.png" alt="Product" style="height:120px;"></div>
+                        <div class="product-details">
+                            <h4>Premium Compost</h4>
+                            <p>Rich organic matter...</p>
+                            <span class="price">₱700.00</span>
+                            <button class="btn-primary">View Details</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="productModal" class="modal-overlay" onclick="closeModal(event)">
+        <div class="modal-content">
+            <span class="close-btn" onclick="document.getElementById('productModal').style.display='none'">&times;</span>
+            
+            <div class="modal-img-container">
+                <img id="modalImg" src="" alt="Product Detail">
+            </div>
+
+            <div class="modal-details">
+                <h2 id="modalTitle">Product Name</h2>
+                <span class="price" id="modalPrice">₱0.00</span>
+                
+                <p id="modalDesc" style="font-size: 1.1rem; line-height: 1.6; color: #e0e0e0; margin-bottom: 15px;">
+                    Description goes here...
+                </p>
+
+                <div class="usage-box">
+                    <h4>How to Use:</h4>
+                    <p id="modalUsage" style="color: #fff;">Instructions go here...</p>
+                </div>
+
+                <div style="margin-top: 20px;">
+                    <button class="btn-primary" onclick="showToast('Added to Cart!')">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-box">Notification Message</div>
+
+    <script>
+        function toggleSidebar() { document.getElementById("mySidebar").classList.toggle('active'); }
+
+        // --- HCI: Product Details Logic ---
+        function openProduct(title, price, img, desc, usage) {
+            // Populate the modal with the data clicked
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalPrice').innerText = price;
+            document.getElementById('modalImg').src = img;
+            document.getElementById('modalDesc').innerText = desc;
+            document.getElementById('modalUsage').innerText = usage;
+            
+            // Show the modal
+            document.getElementById('productModal').style.display = 'flex';
+        }
+
+        // Close logic (HCI: User Control)
+        function closeModal(event) {
+            if (event.target.id === 'productModal') {
+                document.getElementById('productModal').style.display = 'none';
+            }
+        }
+
+        // --- HCI: Toast Logic ---
+        function showToast(message) {
+            var x = document.getElementById("toast-box");
+            x.innerText = message;
+            x.className = "show";
+            setTimeout(function(){ x.className = x.className.replace("show", ""); }, 3000);
+        }
+    </script>
+</body>
+</html>

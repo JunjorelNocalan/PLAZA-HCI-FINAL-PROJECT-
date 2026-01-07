@@ -1,0 +1,492 @@
+/* =========================================
+   1. GLOBAL RESETS & TYPOGRAPHY
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+/* Global Text Visibility & Contrast (HCI) */
+h1, h2, h3, h4, h5, h6, p, span, label, div {
+    color: #ffffff !important;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.9); /* Strong shadow for readability on images */
+}
+
+/* Accessibility: Keyboard Focus States (HCI) */
+button:focus, a:focus, input:focus {
+    outline: 3px solid #a0bb8a; /* Bright Green Ring */
+    outline-offset: 2px;
+}
+
+/* =========================================
+   2. BODY & BACKGROUNDS
+   ========================================= */
+body.auth-page, body.dashboard-page {
+    background: url('dashboard-bg.jpg') center/cover no-repeat fixed;
+    display: flex;
+    min-height: 100vh;
+    color: #ffffff;
+}
+
+/* Dark Overlay for better text readability */
+body.dashboard-page::before, body.auth-page::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: -1;
+}
+
+/* =========================================
+   3. GLASSMORPHISM THEME (Dark Glass)
+   ========================================= */
+/* Applies to all container elements */
+.topbar, .card, .section, .product-card, .cart-container, .wrapper, .profile-container {
+    background: rgba(0, 0, 0, 0.6) !important; /* Dark Tint */
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    color: #ffffff !important;
+}
+
+/* =========================================
+   4. LAYOUT COMPONENTS (Sidebar & Topbar)
+   ========================================= */
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    background: rgba(11, 46, 35, 0.75) !important; /* Transparent Dark Green */
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-right: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 25px 20px;
+    display: flex;
+    flex-direction: column;
+    transition: 0.3s;
+    box-shadow: 5px 0 25px rgba(0, 0, 0, 0.2);
+}
+
+.sidebar .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 40px;
+}
+
+.sidebar .logo img {
+    width: 45px;
+    background: #fff;
+    border-radius: 50%;
+    padding: 6px;
+}
+
+/* Menu Links */
+.menu a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.menu a:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.menu a.active {
+    background: rgba(46, 139, 87, 0.6) !important;
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* Main Content Area */
+.main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Topbar */
+.topbar {
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.topbar input {
+    padding: 8px 15px;
+    border-radius: 20px;
+    width: 300px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #fff;
+    transition: all 0.3s ease;
+}
+
+.topbar input:focus {
+    background: rgba(255, 255, 255, 0.4);
+    border-color: #fff;
+    width: 350px;
+    outline: none;
+}
+
+.topbar input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.menu-toggle {
+    display: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #fff;
+    margin-right: 15px;
+}
+
+/* =========================================
+   5. DASHBOARD ELEMENTS
+   ========================================= */
+.content { padding: 30px; }
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    padding: 25px;
+    border-radius: 18px;
+    cursor: pointer;
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    background: rgba(255, 255, 255, 0.25) !important;
+}
+
+.card:active { transform: scale(0.95); }
+
+.card h3 { color: #fff; margin-bottom: 10px; }
+.card p { color: #f0f0f0; }
+
+.section {
+    margin-top: 40px;
+    padding: 30px;
+    border-radius: 18px;
+}
+
+/* Welcome Banner (Green Tint) */
+.welcome-banner {
+    background: rgba(15, 70, 35, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(118, 255, 3, 0.3);
+    border-left: 5px solid #a0bb8a;
+    border-radius: 18px;
+    padding: 30px 40px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    animation: slideDown 0.6s ease-out;
+}
+
+.welcome-banner h1 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.welcome-banner p {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: #e0e0e0 !important;
+    max-width: 900px;
+}
+
+/* Glowing Welcome Text */
+.welcome-text {
+    margin-left: auto;
+    color: #fff;
+    font-weight: bold;
+    font-size: 1.2rem;
+    text-shadow: 0 0 5px #fff, 0 0 10px #a0bb8a, 0 0 20px #a0bb8a, 0 0 40px #0b2e23;
+    animation: neonGlow 1.5s ease-in-out infinite alternate;
+}
+
+/* =========================================
+   6. UI CONTROLS (Buttons, Inputs, Tabs)
+   ========================================= */
+/* Buttons */
+button.btn-primary {
+    padding: 12px;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 25px;
+    background: #2e8b57;
+    color: #fff;
+    font-size: 15px;
+    cursor: pointer;
+    width: 100%;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+button.btn-primary:hover {
+    background: #3e8e41;
+    transform: translateY(-2px);
+}
+
+button.btn-primary:active {
+    transform: scale(0.95);
+    background-color: #1b5e20;
+}
+
+/* Inputs (General) */
+input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    margin-bottom: 15px;
+    background: rgba(47, 122, 49, 0.85);
+    color: #fff;
+}
+
+/* Seasonal Tabs */
+.season-tabs {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.tab-btn {
+    padding: 12px 25px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    border-radius: 25px;
+    cursor: pointer;
+    backdrop-filter: blur(5px);
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+.tab-btn:hover { background: rgba(255, 255, 255, 0.3); }
+
+.tab-btn.active {
+    background: #a0bb8a;
+    color: #0b2e23;
+    border-color: #a0bb8a;
+    box-shadow: 0 0 15px rgba(118, 255, 3, 0.4);
+}
+
+.season-content { display: none; animation: fadeIn 0.5s; }
+
+/* =========================================
+   7. PAGE SPECIFIC: AUTH (Login/Register)
+   ========================================= */
+body.auth-page {
+    justify-content: center;
+    align-items: center;
+}
+
+.wrapper {
+    width: 900px;
+    display: flex;
+    border-radius: 18px;
+    overflow: hidden;
+    /* Height logic handled by specific classes if needed, or auto */
+}
+
+.left {
+    flex: 1;
+    background: rgba(46, 139, 87, 0.8) !important;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    text-align: center;
+}
+
+.left img {
+    width: 90px;
+    background: #fff;
+    border-radius: 50%;
+    padding: 12px;
+    margin-bottom: 20px;
+}
+
+.right {
+    flex: 1;
+    padding: 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.right h2 { color: #fff !important; margin-bottom: 10px; }
+.right p { color: #e0e0e0 !important; }
+.right input { background: rgba(255, 255, 255, 0.1); }
+
+.link { margin-top: 15px; text-align: center; }
+.link a { color: #a0bb8a !important; text-decoration: underline; }
+
+/* =========================================
+   8. PAGE SPECIFIC: MARKETPLACE
+   ========================================= */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    align-items: stretch;
+}
+
+.product-card {
+    border-radius: 15px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    cursor: pointer;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.product-img {
+    height: 180px;
+    background: rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.product-details {
+    padding: 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.price {
+    font-weight: bold;
+    color: #a0bb8a !important;
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+}
+
+/* =========================================
+   9. PAGE SPECIFIC: CART & PROFILE
+   ========================================= */
+/* Cart */
+.cart-container { padding: 30px; border-radius: 15px; }
+.cart-table { width: 100%; border-collapse: collapse; }
+.cart-table th { border-bottom: 2px solid rgba(255, 255, 255, 0.3); padding-bottom: 20px; text-align: left; }
+.cart-table td { border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding: 20px 0; }
+.cart-item-info { display: flex; align-items: center; gap: 15px; }
+.cart-img { width: 60px; height: 60px; background: #eee; border-radius: 10px; }
+.qty-input { width: 50px; text-align: center; }
+.cart-summary { margin-top: 30px; text-align: right; }
+.total-price { font-size: 2rem; color: #a0bb8a; }
+
+/* Profile */
+.profile-container { padding: 40px; max-width: 800px; }
+.profile-header { display: flex; align-items: center; gap: 20px; margin-bottom: 30px; border-bottom: 1px solid rgba(255, 255, 255, 0.2); padding-bottom: 30px; }
+.profile-pic { width: 100px; height: 100px; background: #ddd; border-radius: 50%; }
+.form-row { display: flex; gap: 20px; }
+.form-group { flex: 1; }
+
+/* =========================================
+   10. SPECIAL CLASSES & ANIMATIONS
+   ========================================= */
+/* Coordinated Color Cards (Fertilizer) */
+.card-green { background: rgba(76, 175, 80, 0.3) !important; border-left: 5px solid #4caf50 !important; }
+.card-orange { background: rgba(255, 152, 0, 0.3) !important; border-left: 5px solid #FF9800 !important; }
+.card-brown { background: rgba(121, 85, 72, 0.4) !important; border-left: 5px solid #795548 !important; }
+.card-yellow { background: rgba(255, 193, 7, 0.25) !important; border-left: 5px solid #FFC107 !important; }
+.card-blue { background: rgba(33, 150, 243, 0.3) !important; border-left: 5px solid #2196F3 !important; }
+
+/* Toast Notification */
+#toast-box {
+    visibility: hidden;
+    min-width: 250px;
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    border-radius: 50px;
+    padding: 16px;
+    position: fixed;
+    z-index: 2000;
+    left: 50%;
+    bottom: 30px;
+    transform: translateX(-50%);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    border: 1px solid #a0bb8a;
+    font-size: 1rem;
+    opacity: 0;
+    transition: opacity 0.5s, bottom 0.5s;
+}
+
+#toast-box.show {
+    visibility: visible;
+    opacity: 1;
+    bottom: 50px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes neonGlow {
+    from { text-shadow: 0 0 5px #fff, 0 0 10px #a0bb8a, 0 0 20px #a0bb8a; }
+    to { text-shadow: 0 0 10px #fff, 0 0 20px #a0bb8a, 0 0 30px #a0bb8a, 0 0 50px #a0bb8a; }
+}
+
+/* =========================================
+   11. RESPONSIVE DESIGN
+   ========================================= */
+@media(max-width: 900px) {
+    /* Auth */
+    .wrapper { flex-direction: column; width: 95%; height: auto; }
+    .left { height: 220px; }
+    
+    /* Dashboard */
+    .sidebar { display: none; position: fixed; height: 100%; z-index: 100; }
+    .sidebar.active { display: flex; }
+    .menu-toggle { display: block; }
+    .topbar input { display: none; }
+    
+    /* Banner */
+    .welcome-banner { padding: 20px; }
+    .welcome-banner h1 { font-size: 1.5rem; }
+    .welcome-banner p { font-size: 0.9rem; }
+}

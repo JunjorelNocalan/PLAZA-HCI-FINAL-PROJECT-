@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriSense | Profile</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-page">
+
+    <div class="sidebar" id="mySidebar">
+        <div class="logo">
+            <img src="logo.png" alt="Logo">
+            <h2>AgriSense</h2>
+        </div>
+        <div class="menu">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="#">Soil Scanner</a>
+            <a href="fertilizer.html">Fertilizer Guide</a>
+            <a href="marketplace.html">Marketplace</a>
+            <a href="profile.html" class="active">Profile</a>
+            <a href="index.html">Logout</a>
+        </div>
+    </div>
+
+    <div class="main">
+        <div class="topbar">
+            <div class="menu-toggle" onclick="toggleSidebar()">☰</div>
+            <div>My Profile</div>
+        </div>
+
+        <div class="content">
+            <div class="profile-container">
+                <div class="profile-header">
+                    <div class="profile-pic">
+                        <img src="" alt="" style="width:100%; height:100%; border-radius:50%; display:none;">
+                    </div>
+                    <div>
+                        <h2>Juan Dela Cruz</h2>
+                        <p>Farmer • Esperanza, Bayugan City</p>
+                    </div>
+                </div>
+
+                <form>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" value="Juan Dela Cruz">
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="text" value="0912 345 6789">
+                        </div>
+                    </div>
+
+                    <label>Email Address</label>
+                    <input type="email" value="juan@agrisense.com">
+
+                    <label>Farm Location</label>
+                    <input type="text" value="Purok 1, Esperanza, Bayugan City">
+
+                    <button class="btn-primary" style="margin-top: 20px;">Save Changes</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script>
+        function toggleSidebar() { document.getElementById("mySidebar").classList.toggle('active'); }
+    </script>
+    <div id="toast-box">Notification Message</div>
+
+<script>
+    // --- HCI HELPER: Toast Notification System ---
+    // Usage: showToast("Added to Cart!");
+    function showToast(message) {
+        var x = document.getElementById("toast-box");
+        x.innerText = message; // Set the text
+        x.className = "show";  // Make it visible
+        
+        // After 3 seconds, hide it again
+        setTimeout(function(){ x.className = x.className.replace("show", ""); }, 3000);
+    }
+
+    // Toggle Sidebar Logic (Keep this here too)
+    function toggleSidebar() {
+        document.getElementById("mySidebar").classList.toggle('active');
+    }
+</script>
+</body>
+</html>
